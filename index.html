@@ -314,7 +314,7 @@
   </main>
 
   <footer>
-    <p><strong>Vitrine de Ofertas • Parceiro Afiliado Shopee</strong></p>
+    <p><strong>Vitrine de Ofertas • Parceiro Afiliado Shopee &amp; Mercado Livre</strong></p>
     <p>Os preços e a disponibilidade dos produtos podem variar de acordo com o estoque da Shopee.</p>
   </footer>
 
@@ -379,7 +379,7 @@
       }
 
       vitrine.innerHTML = filtrados.map(p => {
-        const textoZap = encodeURIComponent(`Olha esse achadinho na Shopee: ${p.titulo} por R$ ${p.preco.toFixed(2).replace('.', ',')}! ${p.link_afiliado}`);
+        const textoZap = encodeURIComponent(`Olha essa oferta ${p.loja === 'mercadolivre' ? 'no Mercado Livre' : 'na Shopee'}: ${p.titulo} por R$ ${p.preco.toFixed(2).replace('.', ',')}! ${p.link_afiliado}`);
         const badge = p.vendas >= 1000 ? '<span class="badge-destaque">🔥 Mais Vendido</span>' : '';
 
         return `
@@ -397,11 +397,11 @@
                 <span>${p.vendas.toLocaleString('pt-BR')} vendidos</span>
               </div>
               <div class="preco-bloco">
-                <span class="preco-label">Oferta na Shopee</span>
+                <span class="preco-label">${p.loja === 'mercadolivre' ? 'Oferta no Mercado Livre' : 'Oferta na Shopee'}</span>
                 <div class="preco">R$ ${p.preco.toFixed(2).replace('.', ',')}</div>
               </div>
               <div class="acoes">
-                <a class="btn-comprar" href="${p.link_afiliado}" target="_blank" rel="noopener noreferrer">
+                <a class="btn-comprar" style="${p.loja === 'mercadolivre' ? 'background:#FFE600;color:#1A1A1A;' : ''}" href="${p.link_afiliado || p.link}" target="_blank" rel="noopener noreferrer">
                   Ver Oferta na Shopee ➔
                 </a>
                 <a class="btn-zap" href="https://wa.me/?text=${textoZap}" target="_blank" rel="noopener noreferrer" title="Compartilhar no WhatsApp" aria-label="Compartilhar no WhatsApp">
