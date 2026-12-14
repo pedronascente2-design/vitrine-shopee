@@ -402,8 +402,8 @@
               </div>
               <div class="acoes">
                 <a class="btn-comprar" style="${p.loja === 'mercadolivre' ? 'background:#FFE600;color:#1A1A1A;' : ''}" href="${p.link_afiliado || p.link}" target="_blank" rel="noopener noreferrer">
-                  Ver Oferta na Shopee ➔
-                </a>
+                  ${p.loja === 'mercadolivre' ? 'Ver Oferta no Mercado Livre →' : 'Ver Oferta na Shopee →'}
+</a>
                 <a class="btn-zap" href="https://wa.me/?text=${textoZap}" target="_blank" rel="noopener noreferrer" title="Compartilhar no WhatsApp" aria-label="Compartilhar no WhatsApp">
                   📲
                 </a>
