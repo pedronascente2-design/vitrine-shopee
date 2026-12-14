@@ -389,7 +389,7 @@
               <img src="${p.imagem}" alt="${p.titulo}" loading="lazy">
             </div>
             <div class="card-body">
-              <span class="tag">${p.categoria}</span>
+              <span class="tag" style="${p.loja === 'mercadolivre' ? 'background:#FFF59D;color:#1A1A1A;' : ''}">${p.categoria}</span>
               <h2>${p.titulo}</h2>
               <p class="descricao">${p.descricao}</p>
               <div class="meta">
