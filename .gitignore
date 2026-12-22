@@ -1,2 +1,13 @@
 .env
 node_modules/
+
+# Logs, cópias de segurança e ficheiros de execução
+*.log
+*.bak
+*.bak.*
+*.bak-*
+*.omni-bak
+historico-*.json
+comentarios-respondidos.json
+links-ml.txt
+musicas/
